@@ -19,17 +19,7 @@
   ];
 
   programs = {
-    labwc = { 
-      enable = true;
-    };
-    noctalia = {
-      enable = true;
-    };
-    tmux = {
-      enable = true;
-    };
-    yazi = {
-      enable = true;
-    };
+    labwc.enable = true;
+    noctalia.enable = true;
   };
 }

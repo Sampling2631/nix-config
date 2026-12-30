@@ -24,13 +24,13 @@
     };
   };
   outputs = inputs@{ self, nixpkgs, ... }: {
-    # NOTE: 'nixos' is the default hostname
-    nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+    nixosConfigurations.libvirt-vm = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
 
       specialArgs = { inherit inputs; };
       modules = [ 
-        ./configuration.nix
+        ./default/default.nix
+        ./hosts/libvirt-vm/configuration.nix
         inputs.home-manager.nixosModules.default
         inputs.lanzaboote.nixosModules.lanzaboote
       ];

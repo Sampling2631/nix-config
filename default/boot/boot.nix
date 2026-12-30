@@ -1,7 +1,8 @@
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 
 {
   boot = {
+    # NOTE: UEFI Secure Boot must be in setup mode for keys to be automatically enrolled
     lanzaboote = {
       enable = true;
       autoGenerateKeys.enable = true;
@@ -11,6 +12,7 @@
       };
       configurationLimit = 4;
       pkiBundle = "/var/lib/sbctl";
+      # NOTE: systemd-cryptenroll must be used manually to enroll keys
       measuredBoot = {
         enable = true;
         pcrs = [
