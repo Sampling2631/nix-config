@@ -18,18 +18,14 @@
       url = "github:nix-community/lanzaboote/v1.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    noctalia = {
-      url = "github:noctalia-dev/noctalia";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
   outputs = inputs@{ self, nixpkgs, ... }: {
+    # NOTE: 'nixos' is the default hostname
     nixosConfigurations.libvirt-vm = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
 
       specialArgs = { inherit inputs; };
       modules = [ 
-        ./default/default.nix
         ./hosts/libvirt-vm/configuration.nix
         inputs.home-manager.nixosModules.default
         inputs.lanzaboote.nixosModules.lanzaboote

@@ -1,21 +1,13 @@
 { config, pkgs, inputs, ... }:
 
 {
-  imports = [
-    inputs.noctalia.homeModules.default
-  ];
-
   home.username = "admin";
   home.homeDirectory = "/home/admin";
 
   home.stateVersion = "26.11"; # Avoid changing.
 
-  home.packages = [
-  ];
-
-  home.file = {
-
-  };
+  home.packages = [];
+  home.file = {};
 
   home.sessionVariables = {
     EDITOR = "nvim";
@@ -26,9 +18,6 @@
       enable = true;
       settings = {
         mode = "dark";
-        dock = {
-          enable = true;
-        };
       };
     };
     tmux = {
@@ -36,6 +25,7 @@
       mouse = true;
     };
   };
+
   wayland.windowManager.labwc = {
     enable = true;
     autostart = [

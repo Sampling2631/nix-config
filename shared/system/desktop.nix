@@ -13,13 +13,10 @@
     };
   };
 
-  environment.systemPackages = with pkgs; [
-    foot
-    noctalia-greeter
-  ];
-
   programs = {
+    foot.enable = true;
     labwc.enable = true;
     noctalia.enable = true;
+    tmux.enable = true;
   };
 }

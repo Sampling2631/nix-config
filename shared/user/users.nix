@@ -16,10 +16,8 @@
 
   home-manager = {
     extraSpecialArgs = { inherit inputs; };
-    useUserPackages = true;
-    useGlobalPkgs = true;
     users = {
-      "admin" = import ./home-manager/admin/home.nix;
+      "admin" = import ./home.nix;
     };
   };
 }
